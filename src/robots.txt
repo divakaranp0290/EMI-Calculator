@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Disallow sensitive files/folders
+Disallow: /admin/
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /private/
+
+# Sitemap location
+Sitemap: https://investiq.com/sitemap.xml

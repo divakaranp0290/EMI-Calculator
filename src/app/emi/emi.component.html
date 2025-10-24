@@ -1,0 +1,247 @@
+<div class="container py-4">
+  <div class="row g-4">
+    <!-- LEFT: Inputs -->
+    <div class="col-lg-4">
+      <!-- Loan Calculator Card -->
+      <div class="card shadow-sm p-4 input-card mb-4">
+        <h4 class="mb-3 text-primary">Loan Calculator</h4>
+
+        <!-- Loan Amount -->
+        <div class="mb-4">
+          <label class="form-label">Loan Amount (₹)</label>
+          <div class="d-flex align-items-center">
+            <input type="range" class="form-range flex-grow-1 me-2" min="10000" max="5000000" step="10000"
+              [(ngModel)]="loanAmount" (input)="calculateAll()">
+            <input type="number" class="form-control form-control-sm w-50" [(ngModel)]="loanAmount">
+          </div>
+        </div>
+
+        <!-- Annual Rate -->
+        <div class="mb-4">
+          <label class="form-label">Annual Rate (%)</label>
+          <div class="d-flex align-items-center">
+            <input type="range" class="form-range flex-grow-1 me-2" min="1" max="25" step="0.1" [(ngModel)]="annualRate"
+              (input)="calculateAll()">
+            <input type="number" class="form-control form-control-sm w-50" [(ngModel)]="annualRate">
+          </div>
+        </div>
+
+        <!-- Tenure -->
+        <div class="mb-4">
+          <label class="form-label">Tenure (Months)</label>
+          <div class="d-flex align-items-center">
+            <input type="range" class="form-range flex-grow-1 me-2" min="6" max="360" step="1"
+              [(ngModel)]="tenureMonths" (input)="calculateAll()">
+            <input type="number" class="form-control form-control-sm w-50" [(ngModel)]="tenureMonths">
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button class="btn btn-primary" (click)="calculateAll()">Calculate EMI</button>
+        </div>
+      </div>
+
+      <!-- Prepayment Card -->
+      <div class="card shadow-sm p-4 input-card">
+        <h4 class="mb-3 text-primary">Prepayment Options</h4>
+
+        <div class="mb-3">
+          <label class="form-label">Amount (₹)</label>
+          <div class="d-flex align-items-center">
+            <input type="range" class="form-range flex-grow-1 me-2" min="0" [max]="loanAmount" step="1000"
+              [(ngModel)]="prepaymentAmount" (input)="calculateAll()">
+            <input type="number" class="form-control form-control-sm w-50" [(ngModel)]="prepaymentAmount">
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Month</label>
+          <div class="d-flex align-items-center">
+            <input type="range" class="form-range flex-grow-1 me-2" min="1" [max]="tenureMonths" step="1"
+              [(ngModel)]="prepaymentMonth" (input)="calculateAll('prepaymentMonth')">
+            <input type="number" class="form-control form-control-sm w-50" [(ngModel)]="prepaymentMonth">
+          </div>
+        </div>
+
+        <div class="d-grid mt-2">
+          <button class="btn btn-primary" (click)="calculateAll('prepaymentMonth')">Calculate Prepayment</button>
+        </div>
+      </div>
+
+      <!-- ADSENSE PLACEHOLDER CARD -->
+      <div class="card shadow-sm p-4 input-card mt-4">
+        <!-- Placeholder for AdSense -->
+        <div class="text-center text-muted"
+          style="min-height:120px; border: 1px dashed #ccc; display:flex; align-items:center; justify-content:center;">
+          <span>AdSense Ad Placeholder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Loan Summary + Charts -->
+    <div class="col-lg-8">
+      <!-- Loan Summary Card -->
+      <div class="card shadow-sm p-4 mb-4 result-card text-center">
+        <h4 class="text-success mb-3">Loan Summary</h4>
+        <div class="row mb-3">
+          <div class="col-md-3 mb-2">
+            <div class="summary-box">
+              <h6>EMI</h6>
+              <p class="fs-5 fw-bold">₹{{ emi | number:'1.0-0' }}</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-2">
+            <div class="summary-box">
+              <h6>Principal</h6>
+              <p class="fs-5 fw-bold text-success">₹{{ loanAmount | number:'1.0-0' }}</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-2">
+            <div class="summary-box">
+              <h6>Total Interest</h6>
+              <p class="fs-5 fw-bold text-danger">₹{{ totalInterest | number:'1.0-0' }}</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-2">
+            <div class="summary-box">
+              <h6>Total Payment</h6>
+              <p class="fs-5 fw-bold text-primary">₹{{ totalPayment | number:'1.0-0' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pie Chart + Custom Legend -->
+        <div class="loan-pie-container mt-3 d-flex justify-content-center align-items-center gap-3">
+  <canvas #loanPieChart width="120" height="120"></canvas>
+ 
+</div>
+
+
+        <!-- Export Buttons -->
+        <div class="mt-4 d-flex flex-wrap gap-3 justify-content-center">
+          <button class="btn btn-primary btn-lg" (click)="exportPDF()">Export PDF</button>
+          <button class="btn btn-primary btn-lg" (click)="exportExcel()">Export Excel</button>
+        </div>
+      </div>
+
+      <!-- Charts Card -->
+      <div class="card shadow-sm p-4 mb-4 result-card text-center">
+        <h4 class="text-success mb-3">Charts</h4>
+        <canvas class="mt-4" baseChart [data]="barChartData" [options]="barChartOptions" chartType="bar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Amortization Table -->
+  <div class="card shadow-sm p-4 mt-4 input-card">
+    <h4 class="mb-3">Amortization Schedule</h4>
+    <div #amortTable style="max-height:350px; overflow:auto;">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr class="sticky-header">
+            <th>Month</th>
+            <th>EMI</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of amortization" [id]="'month-'+row.month" [class.highlight]="row.highlight">
+            <td>{{ row.month }}</td>
+            <td>₹{{ row.emi | number:'1.0-0' }}</td>
+            <td class="text-success">₹{{ row.principalPaid | number:'1.0-0' }}</td>
+            <td class="text-danger">₹{{ row.interestPaid | number:'1.0-0' }}</td>
+            <td class="balance">₹{{ row.balance | number:'1.0-0' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Descriptive Content Section (Under EMI Component) -->
+<section class="card shadow-sm p-4 mt-4 info-card">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-3 text-primary">What is an EMI?</h2>
+      <p>
+        An <strong>Equated Monthly Installment (EMI)</strong> is a fixed monthly payment you make to a lender until your
+        loan is fully repaid.
+        Each EMI is split into two parts:
+      </p>
+      <ul>
+        <li><strong>Principal</strong> — the actual portion of the loan you borrowed.</li>
+        <li><strong>Interest</strong> — the fee charged by the lender for providing the loan.</li>
+      </ul>
+      <p>
+        During the early months of a loan, a larger portion of your EMI goes toward interest. Over time, the interest
+        portion decreases and more of your EMI goes toward the principal — although the total EMI amount remains the
+        same each month.
+      </p>
+
+     
+  <div class="emi-formula-box shadow-sm">
+  <div class="formula-header">
+    EMI Formula
+  </div>
+  <pre>
+EMI = [ P × r × (1 + r)^n ] / [ (1 + r)^n − 1 ]
+
+Where:
+  P = Principal (loan amount)
+  r = Monthly interest rate (annual rate ÷ 12 ÷ 100)
+  n = Loan tenure in months
+  </pre>
+</div>
+
+
+
+
+      <p class="mt-3">
+        <strong>Example:</strong> If you borrow ₹10,00,000 at 10.5% per year for 10 years (120 months), the EMI is
+        approximately <strong>₹13,493</strong>.
+        Over the full term you'd pay around ₹16,19,220 — including about ₹6,19,220 in interest.
+      </p>
+
+      <h3 class="mt-4 text-secondary">Why Use an EMI Calculator?</h3>
+      <ul>
+        <li>Instant monthly EMI result</li>
+        <li>Visual split of principal vs interest</li>
+        <li>Detailed repayment schedule (amortization)</li>
+      </ul>
+
+      <h3 class="mt-4 text-secondary">How to Use This Calculator</h3>
+      <ol>
+        <li>Enter your loan amount.</li>
+        <li>Set the interest rate (annual %).</li>
+        <li>Set the loan tenure (months or years).</li>
+        <li>The calculator will instantly show EMI, total payment, interest and a month-by-month schedule.</li>
+      </ol>
+
+      <h3 class="mt-4 text-secondary">Prepayment & Loan Planning</h3>
+      <p>
+        Making part-prepayments can lower your total interest and shorten the loan tenure. Even small extra payments
+        toward principal reduce interest that would otherwise accumulate over the loan life. Use the prepayment options
+        above to estimate potential savings.
+      </p>
+
+      <h3 class="mt-4 text-secondary">Fixed vs Floating Interest Rates</h3>
+      <p>
+        <strong>Fixed rate:</strong> Your EMI stays constant throughout the loan — predictable and easy to plan for.<br>
+        <strong>Floating rate:</strong> EMI may rise or fall with market interest rates — this can be cheaper if rates
+        fall but may increase your payments if rates rise.
+      </p>
+
+      <h3 class="mt-4 text-secondary">Plan for the Future</h3>
+      <ul>
+        <li><strong>Optimistic</strong> — interest rates fall: you could pay less or finish earlier.</li>
+        <li><strong>Pessimistic</strong> — interest rates rise: ensure you can still afford the EMI.</li>
+      </ul>
+      <p>
+        Use this calculator as part of careful planning for home loans, car loans, education loans, or personal loans —
+        it helps you make sound borrowing decisions.
+      </p>
+    </div>
+  </div>
+</section>

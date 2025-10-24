@@ -1,0 +1,243 @@
+/* ===========================
+   INVESTIQ PROFESSIONAL THEME
+   =========================== */
+
+/* GLOBAL COLORS */
+:root {
+  --iq-primary: #0056d2;
+  --iq-secondary: #0b1e3f;
+  --iq-accent: #198754;
+  --iq-danger: #d9534f;
+  --iq-bg-light: #f8f9fa;
+}
+
+/* PAGE BASE */
+.container {
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #333;
+}
+
+/* CARD BASE STYLE */
+.card {
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* HEADINGS */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+}
+
+/* FORM INPUTS */
+.form-label {
+  font-weight: 500;
+  color: var(--iq-secondary);
+}
+
+input[type="number"], input[type="range"] {
+  border-radius: 8px;
+}
+
+input[type="number"]:focus {
+  border-color: var(--iq-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 86, 210, 0.2);
+}
+
+/* BUTTONS */
+.btn-primary {
+  background-color: var(--iq-primary);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #0041a8;
+}
+
+.btn-success {
+  background-color: var(--iq-accent);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+}
+
+/* CARDS (INPUT & RESULT) */
+.input-card, .result-card, .info-card {
+  background-color: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* SUMMARY BOXES */
+.summary-box {
+  background: var(--iq-bg-light);
+  border-radius: 12px;
+  padding: 8px 0;
+  transition: 0.3s ease;
+}
+
+.summary-box:hover {
+  background: rgba(0, 86, 210, 0.08);
+}
+
+/* PIE CHART AREA */
+.loan-pie-container {
+  gap: 1rem;
+}
+
+.loan-pie-container canvas {
+  width: 220px !important;
+  height: 220px !important;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-color.principal {
+  background-color: #4caf50;
+}
+
+.legend-color.interest {
+  background-color: #f44336;
+}
+
+.loan-pie-container span {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+
+/* AMORTIZATION TABLE */
+.table {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--iq-primary);
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  z-index: 10;
+}
+
+.table tbody tr {
+  background-color: #fff;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f4f8ff;
+}
+
+.table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.balance {
+  font-weight: 500;
+  color: var(--iq-secondary);
+}
+
+.highlight {
+  background-color: rgba(25, 135, 84, 0.1) !important;
+  font-weight: bold;
+}
+
+/* INFO SECTION BELOW CALCULATOR */
+.info-card {
+  background-color: #fff;
+  line-height: 1.7;
+}
+
+.info-card pre {
+  background-color: #f3f6fb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: monospace;
+  color: #0b1e3f;
+}
+
+/* HEADINGS INSIDE INFO CARD */
+.info-card h2, 
+.info-card h3, 
+.info-card h4 {
+  color: var(--iq-primary);
+}
+
+/* LISTS */
+.info-card ul, .info-card ol {
+  margin-left: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .loan-pie-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .summary-box p {
+    font-size: 1rem;
+  }
+}
+
+/* SCROLLBAR CUSTOMIZATION */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--iq-primary);
+}
+
+.emi-formula-box {
+  background-color: #ffffff; /* clean white background */
+  border: 2px solid #0d6efd; /* full border around the box */
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  font-family: 'Arial', Courier, monospace;
+  color: #212529;
+}
+
+.emi-formula-box .formula-header {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #0d6efd; /* primary blue for header */
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+/* .emi-formula-box pre {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+} */
+
+
+

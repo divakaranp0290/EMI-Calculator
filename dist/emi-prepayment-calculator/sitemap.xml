@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.investiq.in/</loc>
+    <loc>https://investiqpro.in/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.investiq.in/about</loc>
+    <loc>https://investiqpro.in/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.investiq.in/privacy-policy</loc>
+    <loc>https://investiqpro.in/privacy-policy</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.investiq.in/terms</loc>
+    <loc>https://investiqpro.in/terms</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.investiq.in/contact</loc>
+    <loc>https://investiqpro.in/contact</loc>
     <priority>0.6</priority>
   </url>
 </urlset>
